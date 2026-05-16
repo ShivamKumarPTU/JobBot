@@ -1,0 +1,49 @@
+/* ─────────────────────────────────────────────────────
+   JobBot Global Styles
+───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Light mode tokens */
+  --color-background-primary:    #FFFFFF;
+  --color-background-secondary:  #F7F8FA;
+  --color-background-tertiary:   #F0F2F5;
+  --color-border-primary:        #C0C8D8;
+  --color-border-secondary:      #D8DCE8;
+  --color-border-tertiary:       #E8EAF0;
+  --color-text-primary:          #1A1D23;
+  --color-text-secondary:        #4A5568;
+  --color-text-tertiary:         #8492A6;
+
+  /* Brand */
+  --color-brand:                 #185FA5;
+  --color-brand-light:           #E6F1FB;
+  --color-success:               #0F6E56;
+  --color-success-light:         #E1F5EE;
+  --color-warning:               #854F0B;
+  --color-warning-light:         #FAEEDA;
+  --color-danger:                #A32D2D;
+  --color-danger-light:          #FCEBEB;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--color-background-tertiary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-secondary); border-radius: 10px; }
+
+/* Inputs */
+button, input, textarea, select { font-family: inherit; }
+input:focus, textarea:focus, select:focus { outline: none; }
+
+@keyframes jobbot-spin { to { transform: rotate(360deg); } }
+@keyframes jobbot-fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
