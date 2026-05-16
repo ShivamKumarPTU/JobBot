@@ -1,18 +1,12 @@
 """
-AI Form Filler — uses Claude to answer custom ATS questions.
-CRITICAL RULE: Killer questions (visa, salary, notice) ALWAYS use the user's
-pre-filled answers. Claude is only used for open-ended questions.
+AI Form Filler — answers custom ATS questions.
+Uses whichever AI provider is set in AI_PROVIDER env variable.
+
+CRITICAL RULE: Killer questions (visa, salary, notice) ALWAYS use pre-filled
+profile answers. AI is only called for open-ended questions.
 """
-import anthropic
-import json
-import os
-import re
-from dotenv import load_dotenv
+from ai.provider import chat
 
-load_dotenv()
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-
-# Maps question keywords → profile field to use
 KILLER_OVERRIDES = {
     "visa":          "visa_answer",
     "sponsorship":   "visa_answer",
@@ -30,55 +24,38 @@ KILLER_OVERRIDES = {
 
 
 def answer_question(question: str, job, profile) -> dict:
-    """
-    Generate an answer for a single ATS form question.
-    Returns: {answer: str, source: "pre_filled" | "ai_generated"}
-    """
     q_lower = question.lower()
 
-    # Step 1: Check killer question overrides
+    # Step 1: Killer question override — never let AI answer these
     for keyword, profile_field in KILLER_OVERRIDES.items():
         if keyword in q_lower:
             pre_filled = getattr(profile, profile_field, None)
             if pre_filled:
                 return {"answer": pre_filled, "source": "pre_filled"}
 
-    # Step 2: Use Claude for open-ended questions
-    prompt = f"""Answer this job application question for the candidate below.
-Write a concise, specific, professional answer (2-4 sentences max).
+    # Step 2: Use configured AI for open-ended questions
+    system = "You are an expert job application assistant. Write concise, professional answers."
+    user = f"""Answer this job application question for the candidate.
+2-4 sentences max. Specific and professional. No filler phrases.
 
 CANDIDATE:
 Name: {profile.name}
 Summary: {profile.summary}
 Skills: {profile.skills}
 
-JOB:
-Title: {job.title} at {job.company}
-Description (excerpt): {(job.description or "")[:500]}
+JOB: {job.title} at {job.company}
+Description excerpt: {(job.description or "")[:400]}
 
 QUESTION: {question}
 
-Answer (plain text, no bullet points, no "Dear Hiring Manager"):"""
+Answer (plain text only):"""
 
     try:
-        msg = client.messages.create(
-            model="claude-sonnet-4-5",
-            max_tokens=200,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        answer = msg.content[0].text.strip()
+        answer = chat(system=system, user=user, max_tokens=200)
         return {"answer": answer, "source": "ai_generated"}
     except Exception as e:
         return {"answer": f"[Could not generate answer: {e}]", "source": "error"}
 
 
-def fill_form_fields(questions: list[str], job, profile) -> list[dict]:
-    """
-    Answer a list of custom questions for a job application.
-    Returns list of {question, answer, source} dicts.
-    """
-    results = []
-    for q in questions:
-        result = answer_question(q, job, profile)
-        results.append({"question": q, **result})
-    return results
+def fill_form_fields(questions: list, job, profile) -> list:
+    return [{"question": q, **answer_question(q, job, profile)} for q in questions]

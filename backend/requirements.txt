@@ -1,14 +1,45 @@
+# Core
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
 sqlmodel==0.0.14
-playwright==1.40.0
-anthropic==0.20.0
-apscheduler==3.10.4
-PyMuPDF==1.23.7
-httpx==0.25.2
-python-multipart==0.0.6
 python-dotenv==1.0.0
+python-multipart==0.0.6
+
+# Browser automation
+playwright==1.40.0
+
+# Scraping
+httpx==0.25.2
 beautifulsoup4==4.12.2
 lxml==4.9.3
 feedparser==6.0.10
+
+# Resume parsing
+PyMuPDF==1.23.7
+
+# Scheduler
+apscheduler==3.10.4
+
+# WebSockets
 websockets==12.0
+
+# ── AI Providers (install only the one you need) ──────────────────────────────
+
+# Claude (Anthropic) — AI_PROVIDER=claude
+anthropic==0.20.0
+
+# OpenAI GPT-4o — AI_PROVIDER=openai
+# pip install openai
+openai==1.12.0
+
+# Google Gemini — AI_PROVIDER=gemini
+# pip install google-generativeai
+google-generativeai==0.4.0
+
+# Groq (free, fast) — AI_PROVIDER=groq
+# pip install groq
+groq==0.4.2
+
+# Ollama (local, free) — AI_PROVIDER=ollama
+# No extra package needed — uses httpx (already installed)
+# Just install Ollama: https://ollama.ai then run: ollama pull llama3
