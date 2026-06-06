@@ -1,6 +1,5 @@
 # 🤖 JobBot — AI-Powered Semi-Automated Job Applier
 
-> **I vibe coded this entire thing with AI.** No cap. Every scraper, every router, every form filler — all of it generated in one session. It actually works though. 🚀
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
